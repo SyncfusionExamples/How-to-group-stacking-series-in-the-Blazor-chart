@@ -1,83 +1,74 @@
-# How-to-group-stacking-series-in-the-Blazor-chart
+# How to Group Stacking Series in Syncfusion Blazor Charts
 
-This article Explains how to group the stacking group in the Blazor Chart.
+## Overview
 
-**Grouping stacking series**
+This sample demonstrates how to group stacked column series in Syncfusion [Blazor Charts](https://www.syncfusion.com/blazor-components/blazor-charts) using the `StackingGroup` property. Instead of rendering all stacking series in a single stacked column, the example organizes multiple stacking series into separate groups so that each category displays independent stacked column groups side by side.
 
-Stacking series are rendered in such a way that all the series are stacked. This is not desired when there are many stacking series in the chart. In such cases, the Blazor chart provides options to group the stacking series by using [StackingGroup](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Charts.ChartSeries.html#Syncfusion_Blazor_Charts_ChartSeries_StackingGroup) property.
+The implementation uses four stacking column series bound to a shared data source. Two series are assigned to `Group1` and two series are assigned to `Group2`, allowing related data to be visually separated while preserving stacked value comparisons.
 
-For example, consider four stacking column series grouped into two; Group1 and Group2 by using the [StackingGroup](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Charts.ChartSeries.html#Syncfusion_Blazor_Charts_ChartSeries_StackingGroup) property. Then, chart is rendered in two stacking columns at a point; one for Group1 and the other for Group2.
+## Key Features
 
-The Following code example illustrates this.
+- Uses the `SfChart` component to render categorical chart data.
+- Configures `ChartPrimaryXAxis` with `ValueType.Category`.
+- Defines multiple `ChartSeries` elements within `ChartSeriesCollection`.
+- Uses `ChartSeriesType.StackingColumn` to render stacked column series.
+- Uses the `StackingGroup` property to create multiple independent stacked groups.
+- Binds data through the `DataSource` property.
+- Maps category values using `XName="X"`.
+- Maps numeric values using `YName`.
+- Demonstrates grouping series into:
+  - `Group1`
+  - `Group2`
+- Uses a strongly typed `ChartData` model containing:
+  - `X`
+  - `YValue`
+  - `YValue1`
+  - `YValue2`
+  - `YValue3`
 
-**C#**
+## Prerequisites
 
-```cshtml
+- [Visual Studio 2022](https://visualstudio.microsoft.com/vs/) or [Visual Studio Code](https://code.visualstudio.com/)
+- [.NET SDK](https://dotnet.microsoft.com/en-us/download/dotnet) compatible with the project's target framework
 
-@using Syncfusion.Blazor.Charts
+## How to Run the Project
 
-<SfChart>
+**Visual Studio 2022**
 
-    <ChartPrimaryXAxis ValueType="Syncfusion.Blazor.Charts.ValueType.Category"></ChartPrimaryXAxis>
+1. Clone or download this repository.
+2. Open the project file:
 
-    <ChartSeriesCollection>
-        <ChartSeries DataSource="@DataSource" StackingGroup="Group1" XName="X" YName="YValue" Type="ChartSeriesType.StackingColumn">
-        </ChartSeries>
-        <ChartSeries DataSource="@DataSource" StackingGroup="Group1" XName="X" YName="YValue1" Type="ChartSeriesType.StackingColumn">
-        </ChartSeries>
-        <ChartSeries DataSource="@DataSource" StackingGroup="Group2" XName="X" YName="YValue2" Type="ChartSeriesType.StackingColumn">
-        </ChartSeries>
-        <ChartSeries DataSource="@DataSource" StackingGroup="Group2" XName="X" YName="YValue3" Type="ChartSeriesType.StackingColumn">
-        </ChartSeries>
-    </ChartSeriesCollection>
+   `Grouping/Grouping.csproj`
 
-</SfChart>
+3. Restore NuGet packages.
+4. Build the project.
+5. Run the application using `Ctrl+F5`.
 
-@code {
+**Visual Studio Code**
 
-    public class ChartData
-    {
-        public string X { get; set; }
-        public double YValue { get; set; }
-        public double YValue1 { get; set; }
-        public double YValue2 { get; set; }
-        public double YValue3 { get; set; }
-    }
+1. Clone or download this repository.
+2. Open the repository folder in Visual Studio Code.
+3. Open the integrated terminal.
+4. Navigate to the project directory.
 
-    public List<ChartData> DataSource = new List<ChartData>
-    {
-        new ChartData { X= "USA", YValue= 46, YValue1=56, YValue2=26,YValue3=50},
-        new ChartData { X= "GBR", YValue= 27, YValue1=17, YValue2=37,YValue3=20},
-        new ChartData { X= "CHN", YValue= 26, YValue1=36, YValue2=56,YValue3=26},
-        new ChartData { X= "UK", YValue= 56,  YValue1=16, YValue2=36,YValue3=16},
-        new ChartData { X= "AUS", YValue= 12, YValue1=46, YValue2=26,YValue3=20},
-        new ChartData { X= "IND", YValue= 26, YValue1=16, YValue2=76,YValue3=25},
-        new ChartData { X= "DEN", YValue= 26, YValue1=12, YValue2=42,YValue3=20},
-        new ChartData { X= "MEX", YValue= 34, YValue1=32, YValue2=82,YValue3=35},
-    };
-}
-
+```bash
+cd Grouping
+dotnet restore
+dotnet run
 ```
 
-The following screenshot illustrate the output of the above code snippet.
+5. Open the local URL displayed in the console output.
 
-**Output:**
+## Project Structure
 
-Figure 1:- Before Grouping
+`Pages/Index.razor` - Demonstrates grouping stacked column series using the `StackingGroup` property and contains the sample data source.
 
-![](/before-grouping.png)
+## Support and Feedback
 
-Figure 2:- After Grouping
+- For general product questions, visit the [Syncfusion Community Forum](https://www.syncfusion.com/forums) or [Syncfusion Support](https://www.syncfusion.com/support).
+- To report an issue specific to this sample, open a GitHub issue in this repository.
+- Refer to the Syncfusion Chart documentation for stacking series and chart configuration: https://help.syncfusion.com/chart-sdk/blazor/charts/getting-started-with-web-app
 
-![](/stacking-group.png)
+## License
 
-**Conclusion**
-
-I hope you enjoyed learning how to group the Stacking series in Blazor Chart Component.
-
-You can refer to our [Blazor Chart feature tour](https://www.syncfusion.com/blazor-components/blazor-charts) page to know about its other groundbreaking feature representations and [documentation](https://blazor.syncfusion.com/documentation/chart/getting-started), and how to quickly get started for configuration specifications. You can also explore our [Blazor Chart example](https://blazor.syncfusion.com/demos/chart/line?theme=bootstrap5) to understand how to create and manipulate data.
-
-For current customers, you can check out our components from the [License and Downloads](https://www.syncfusion.com/sales/teamlicense) page. If you are new to Syncfusion, you can try our 30-day [free trial](https://www.syncfusion.com/downloads/blazor) to check out our other controls.
-
-If you have any queries or require clarifications, please let us know in the comments section below. You can also contact us through our [support forums](https://www.syncfusion.com/forums), [support portal](https://support.syncfusion.com/create), or [feedback portal](https://www.syncfusion.com/feedback/blazor-components?control=charts). We are always happy to assist you!
-
+This is a Syncfusion sample project provided to demonstrate product usage. Review the [Syncfusion license terms](https://www.syncfusion.com/sales/pricing?category=ui-components) before using Syncfusion components in your own applications.

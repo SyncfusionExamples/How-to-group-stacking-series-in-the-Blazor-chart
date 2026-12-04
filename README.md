@@ -1,16 +1,58 @@
-# How-to-group-stacking-series-in-the-Blazor-chart
+# How to Group Stacking Series in Syncfusion Blazor Chart
 
-This article Explains how to group the stacking group in the Blazor Chart.
+## Overview
 
-**Grouping stacking series**
+This sample demonstrates how to group stacked column series in Syncfusion [Blazor Chart](https://www.syncfusion.com/blazor-components/blazor-charts) using the `StackingGroup` property. Instead of rendering all stacking series in a single stacked column, the example organizes multiple stacking series into separate groups so that each category displays independent stacked column groups side by side.
 
-Stacking series are rendered in such a way that all the series are stacked. This is not desired when there are many stacking series in the chart. In such cases, the Blazor chart provides options to group the stacking series by using [StackingGroup](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Charts.ChartSeries.html#Syncfusion_Blazor_Charts_ChartSeries_StackingGroup) property.
+The implementation uses four stacking column series bound to a shared data source. Two series are assigned to `Group1` and two series are assigned to `Group2`, allowing related data to be visually separated while preserving stacked value comparisons.
 
-For example, consider four stacking column series grouped into two; Group1 and Group2 by using the [StackingGroup](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Charts.ChartSeries.html#Syncfusion_Blazor_Charts_ChartSeries_StackingGroup) property. Then, chart is rendered in two stacking columns at a point; one for Group1 and the other for Group2.
+## Features
 
-The Following code example illustrates this.
+- **Stacking series grouping** - Demonstrates how to group multiple stacking series into distinct categories within a Blazor Chart.
+- **Comparative visualization** - Enables side-by-side comparison of different stacked groups for improved data analysis.
+- **Logical data organization** - Organizes related series into meaningful groups to present complex datasets more effectively.
+- **Multi-group stacking support** - Displays multiple stacking groups within the same chart while maintaining clear visual separation.
+- **Enhanced data interpretation** - Helps users understand relationships and contributions across grouped datasets.
+- **Custom group configuration** - Demonstrates configuring stacking groups using series grouping properties.
+- **Improved Chart readability** - Reduces visual complexity by structuring stacked data into organized groups.
+- **Interactive data exploration** - Combines grouped stacking series with chart features such as tooltips, legends, and data labels.
+- **Syncfusion Chart integration** - Showcases stacking group capabilities available in the Syncfusion Blazor Chart component.
 
-**C#**
+## Prerequisites
+
+* [.NET SDK 10.0](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) or later
+* [Visual Studio 2026](https://visualstudio.microsoft.com/downloads/) or [Visual Studio Code](https://code.visualstudio.com/)
+
+## How to run the project
+
+**Visual Studio 2026**:
+
+* Checkout this project to a location in your disk.
+* Open the project (`Grouping.csproj`) file.
+* Restore the NuGet packages.
+* Run the project.
+
+**Visual Studio Code**:
+
+* Clone or download this repository.
+* Open the repository folder in Visual Studio Code.
+* Open the integrated terminal.
+* Ensure that you are in the repository root directory where the `Grouping.csproj` file is located.
+* Restore the project dependencies:
+
+```bash
+dotnet restore
+```
+
+* Run the application:
+
+```bash
+dotnet run
+```
+
+Open the URL displayed in the terminal after the application starts.
+
+## Code example
 
 ```cshtml
 
@@ -71,13 +113,12 @@ Figure 2:- After Grouping
 
 ![](/stacking-group.png)
 
-**Conclusion**
+## Conclusion
 
-I hope you enjoyed learning how to group the Stacking series in Blazor Chart Component.
+We hope you enjoyed learning how to group the Stacking series in Blazor Chart Component.
 
-You can refer to our [Blazor Chart feature tour](https://www.syncfusion.com/blazor-components/blazor-charts) page to know about its other groundbreaking feature representations and [documentation](https://blazor.syncfusion.com/documentation/chart/getting-started), and how to quickly get started for configuration specifications. You can also explore our [Blazor Chart example](https://blazor.syncfusion.com/demos/chart/line?theme=bootstrap5) to understand how to create and manipulate data.
+You can refer to our [Blazor Chart feature tour](https://www.syncfusion.com/blazor-components/blazor-charts) page to know about its other groundbreaking feature representations and [documentation](https://help.syncfusion.com/chart-sdk/blazor/charts/getting-started), and how to quickly get started for configuration specifications. You can also explore our [Blazor Chart example](https://blazor.syncfusion.com/demos/chart/line?theme=fluent2) to understand how to create and manipulate data.
 
-For current customers, you can check out our components from the [License and Downloads](https://www.syncfusion.com/sales/teamlicense) page. If you are new to Syncfusion, you can try our 30-day [free trial](https://www.syncfusion.com/downloads/blazor) to check out our other controls.
+For current customers, you can check out our components from the [License and Downloads](https://www.syncfusion.com/sales/pricing?category=ui-components) page. If you are new to Syncfusion, you can try our 30-day [free trial](https://www.syncfusion.com/downloads/blazor) to check out our other controls.
 
-If you have any queries or require clarifications, please let us know in the comments section below. You can also contact us through our [support forums](https://www.syncfusion.com/forums), [support portal](https://support.syncfusion.com/create), or [feedback portal](https://www.syncfusion.com/feedback/blazor-components?control=charts). We are always happy to assist you!
-
+If you have any queries or require clarifications, please let us know in the comments section below. You can also contact us through our [support forums](https://www.syncfusion.com/forums), [support portal](https://support.syncfusion.com/support/tickets/create), or [feedback portal](https://www.syncfusion.com/feedback/chart-sdk). We are always happy to assist you!
